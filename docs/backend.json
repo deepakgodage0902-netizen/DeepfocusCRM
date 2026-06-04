@@ -1,0 +1,106 @@
+
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["Admin", "Editor"] },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "createdDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "role"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Agency client details",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "billingType": { "type": "string", "enum": ["Monthly Retainer", "Per Project"] },
+        "createdDate": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Video editing project details",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "projectName": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "assignedEditor": { "type": "string" },
+        "status": { "type": "string", "enum": ["New", "In Progress", "Review", "Correction", "On Hold", "Delivered"] },
+        "priority": { "type": "string", "enum": ["Urgent", "High", "Normal", "Low"] },
+        "deadlineDate": { "type": "string" },
+        "projectValue": { "type": "number" },
+        "advanceReceived": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "hardDiskName": { "type": "string" },
+        "rawFootageLocation": { "type": "string" },
+        "googleDriveLink": { "type": "string" }
+      }
+    },
+    "DailyReport": {
+      "title": "Daily Report",
+      "description": "Editor daily work log",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "editorId": { "type": "string" },
+        "date": { "type": "string" },
+        "hoursWorked": { "type": "number" },
+        "workDone": { "type": "string" }
+      }
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Financial invoice",
+      "type": "object",
+      "properties": {
+        "invoiceId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "clientId": { "type": "string" },
+        "amount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Paid", "Partially Paid", "Pending"] }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password", "google"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and roles"
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Client management"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Project tracking"
+    },
+    "/daily_reports/{reportId}": {
+      "schema": "DailyReport",
+      "description": "Daily work logs"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "Billing and invoicing"
+    }
+  }
+}

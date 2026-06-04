@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 10%;
+    --foreground: 210 40% 98%;
+    --card: 220 20% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 20% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 220 70% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 20% 16%;
+    --muted-foreground: 215 20% 60%;
+    --accent: 197 100% 64%;
+    --accent-foreground: 220 20% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 220 70% 60%;
+    --radius: 0.85rem;
+    --chart-1: 220 70% 60%;
+    --chart-2: 197 100% 64%;
+    --chart-3: 200 80% 45%;
+    --chart-4: 180 70% 50%;
+    --chart-5: 160 60% 45%;
+    --sidebar-background: 222 25% 9%;
+    --sidebar-foreground: 215 20% 70%;
+    --sidebar-primary: 220 70% 60%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 220 20% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 20% 14%;
+    --sidebar-ring: 220 70% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tight;
+  }
+}
+
+.glass-panel {
+  @apply bg-card/60 backdrop-blur-md border border-white/5 shadow-2xl;
+}
+
+.subtle-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.subtle-scroll::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+.subtle-scroll::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
